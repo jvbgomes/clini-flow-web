@@ -77,7 +77,16 @@ export default function PatientDetail() {
     }
   }
 
-  useEffect(() => { fetchPatient(); }, [id]);
+  useEffect(() => {
+    let cancelled = false;
+
+    api.get(`/patients/${id}`)
+      .then(({ data }) => { if (!cancelled) setPatient(data); })
+      .catch(err => { if (!cancelled && err.response?.status === 404) setNotFound(true); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+
+    return () => { cancelled = true; };
+  }, [id]);
 
   async function handleStatusChange(apptId, newStatus) {
     setPatient(prev => ({
