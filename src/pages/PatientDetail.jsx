@@ -7,8 +7,6 @@ import Tooltip from '../components/Tooltip';
 import { useToast } from '../hooks/useToast';
 import './PatientDetail.css';
 
-const STATUS_LABELS = { scheduled: 'Scheduled', completed: 'Completed', cancelled: 'Cancelled' };
-
 function formatCPF(cpf) {
   if (!cpf) return '—';
   const d = cpf.replace(/\D/g, '');
